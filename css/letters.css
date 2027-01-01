@@ -1,0 +1,56 @@
+/* Cartas que aparecen después de la animación de las flores. */
+.letter-choice[hidden] { display: none; }
+.letter-choice {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 1.25rem;
+  color: #fff4ff;
+  text-align: center;
+  background: radial-gradient(ellipse at center, rgba(42, 20, 68, .96), rgba(8, 7, 19, .98) 75%);
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+.letter-choice--visible { opacity: 1; }
+.letter-choice__eyebrow { color: #e7c8ff; font: 500 1rem Arial, sans-serif; letter-spacing: .12em; }
+.letter-choice h2 { color: #fff; font: 700 clamp(1.8rem, 5vw, 3rem) Georgia, serif; }
+.letter-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; width: min(100%, 700px); }
+.letter-card {
+  display: flex; flex: 1 1 230px; max-width: 310px; min-height: 200px;
+  flex-direction: column; align-items: center; justify-content: center; gap: .8rem;
+  padding: 1.5rem; border: 1px solid #d7b5ff; border-radius: 18px;
+  color: #fff; background: linear-gradient(145deg, #633c89, #34204d);
+  box-shadow: 0 12px 35px #10091d99; cursor: pointer; transition: transform .2s, box-shadow .2s;
+}
+.letter-card:hover, .letter-card:focus-visible { transform: translateY(-5px); box-shadow: 0 18px 40px #c59aff44; }
+.letter-card--birthday { background: linear-gradient(145deg, #805b9f, #432754); }
+.letter-card[data-letter="newYear"] { border-color: #8fe1d1; background: linear-gradient(145deg, #167d83, #16445f 68%, #233864); }
+.letter-card[data-letter="birthday"] { border-color: #ffc2dc; background: linear-gradient(145deg, #d84f8e, #8748a8 65%, #503c91); }
+.letter-card__seal { color: #ffd5ec; font-size: 2.4rem; }
+.letter-card__title { font: 700 1.5rem Georgia, serif; }
+.letter-card__hint { color: #e9daf4; font: 1rem Arial, sans-serif; }
+.letter-dialog { width: min(90vw, 560px); max-height: 85vh; margin: auto; padding: 0; border: 0; border-radius: 18px; color: #42294f; background: transparent; }
+.letter-dialog::backdrop { background: #0b0610c9; backdrop-filter: blur(4px); }
+.letter-dialog__paper { position: relative; min-height: 300px; padding: 2.5rem clamp(1.5rem, 6vw, 3rem); border: 2px solid #d9b8eb; border-radius: 18px; background: linear-gradient(135deg, #fffaff, #f4eaff); box-shadow: 0 24px 70px #0008; }
+.letter-dialog[data-theme="newYear"] .letter-dialog__paper { border-color: #72cbbb; background: linear-gradient(145deg, #f2fffb, #dff5f3 58%, #e5edff); box-shadow: 0 24px 70px #0b526766; }
+.letter-dialog[data-theme="birthday"] .letter-dialog__paper { border-color: #ed9bc5; background: linear-gradient(145deg, #fff8fb, #ffe5f0 58%, #f0e4ff); box-shadow: 0 24px 70px #74356766; }
+.letter-dialog__close { position: absolute; top: .7rem; right: .9rem; border: 0; color: #70488a; background: transparent; font-size: 2rem; cursor: pointer; }
+.letter-dialog__eyebrow { margin: .5rem 0 1rem; color: #8b66a5; font: 1rem Arial, sans-serif; text-align: center; }
+.letter-dialog h2 { margin-bottom: 1.5rem; color: #59366e; font: 700 2rem Georgia, serif; text-align: center; }
+.letter-dialog__message { min-height: 100px; color: #493a50; font: 1.05rem/1.7 Georgia, serif; white-space: pre-wrap; }
+.letter-dialog__message p { margin: 0 0 1rem; }
+.secret-note { margin-top: 1.5rem; padding: 1rem; border: 1px solid #9bcfc7; border-radius: 14px; background: #ffffff80; }
+.secret-note__notice { margin: 0 0 .85rem; color: #315b58; font: 1rem/1.55 Arial, sans-serif; }
+.secret-note__button { width: 100%; min-height: 44px; padding: .7rem 1rem; border: 1px solid #2e7770; border-radius: 999px; color: #fff; background: linear-gradient(135deg, #398e83, #286c78); font: 600 1rem Arial, sans-serif; cursor: pointer; }
+.secret-note__button:hover, .secret-note__button:focus-visible { background: linear-gradient(135deg, #28776e, #205966); }
+.secret-note__button:focus-visible { outline: 3px solid #e4a747; outline-offset: 3px; }
+.secret-note__text { margin-top: 1rem; color: #354e50; font: 1.05rem/1.7 Georgia, serif; white-space: pre-wrap; }
+.letter-dialog[data-theme="newYear"] h2, .letter-dialog[data-theme="newYear"] .letter-dialog__heart { color: #287f79; }
+.letter-dialog[data-theme="birthday"] h2, .letter-dialog[data-theme="birthday"] .letter-dialog__heart { color: #a23f83; }
+.letter-dialog__heart { display: block; margin-top: 1rem; color: #b77bd8; font-size: 2rem; text-align: center; }
+@media (max-width: 520px) { .letter-card { min-height: 145px; } }
