@@ -1704,3 +1704,5 @@ body:has(.letter-choice--visible) { overflow: hidden; }
   .flower--4 .flower__line { height: 38vmin; }
   .flower--5 .flower__line { height: 36vmin; }
 }
+
+body { overscroll-behavior-y: contain; }
